@@ -4,10 +4,13 @@ All application that works with only one _Iteration_ at the time should use that
 For example: 
 
 ```
+@inherits SingleIterationPageTemplate
 <SingleIterationApplicationTemplate IterationId="@this.RequestedIteration">
     <Body>
         <ModelDashboardBody />
     </Body>
 </SingleIterationApplicationTemplate>
 ```
+
+The _SingleIterationPageTemplate_ provides the **RequestedIteration** property and set the **Authorize** attribute
 
