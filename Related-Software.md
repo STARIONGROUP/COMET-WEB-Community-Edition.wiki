@@ -1,0 +1,1 @@
+The Comet Web Application uses the [Comet-SDK](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/wiki) 
