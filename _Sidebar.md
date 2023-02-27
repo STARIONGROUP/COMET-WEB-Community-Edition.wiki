@@ -1,5 +1,7 @@
 1. [[Purpose|Home]]
 2. [[Structure and Architecture]]
+     1. [[Disposables]]
+     2. [[SingleIterationApplicationTemplate]]
 3. [[Related Software]]
 4. [[Testing and Debugging]]
 5. [[Build and Release]]
