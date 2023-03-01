@@ -2,6 +2,8 @@ The purpose of the 3D viewer is to be able to visualize the Product Tree in a ge
 
 ## Parameter Types
 
+Note: The ShortName of the parameter type it's important to be the same as defined in the table below. 
+
 ### Minimum parameters:
 
 | Name          | ShortName     |  ParameterType | Possible Values |
