@@ -2,7 +2,7 @@ The purpose of the 3D viewer is to be able to visualize the Product Tree in a ge
 
 ## Parameter Types
 
-Note: The ShortName of the parameter type it's important to be the same as defined in the table below. 
+**Note**: The ShortName of the parameter type it must be the same as defined in the table below. 
 
 ### Minimum parameters:
 
@@ -13,7 +13,14 @@ Note: The ShortName of the parameter type it's important to be the same as defin
 | Orientation   | orientation   | ArrayParameterType         | 9 Components being of type QuantityKind        |
 
 ### Optional parameters:
-
+| Name          | ShortName     |  ParameterType | Possible Values |
+| ------------- | ------------- | -------------- | --------------- |
+| Width         | wid_diameter  | QuantityKind   | number          |
+| Diameter      | wid_diameter  | QuantityKind   | number          |
+| Height        | h             | QuantityKind   | number          |
+| Length        | l             | QuantityKind   | number          |
+| Thickness     | thickn        | QuantityKind   | number          |
+| Color         | color         | QuantityKind   | number          |
 
 ## Supported Shapes
 
