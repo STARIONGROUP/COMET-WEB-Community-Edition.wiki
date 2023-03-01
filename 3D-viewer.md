@@ -1,0 +1,33 @@
+The purpose of the 3D viewer is to be able to visualize the Product Tree in a geometric way. In order to be able to use the 3D Viewer the **ElementDefinitions/ElementUsages** need to have some parameters explained below. When setup correctly the user shall be able to see a 3D scene where can select the different shapes is order to see/change the parameter values.
+
+## Parameter Types
+
+### Minimum parameters:
+
+| Name          | ShortName     |  ParameterType | Possible Values |
+| ------------- | ------------- | -------------- | --------------- |
+| Shape         | kind          | EnumerationParameterType   | Box, Cylinder, Cone, Sphere, HexagonalPrism    |
+| Coordinate    | coord         | CompoundParameterType      | x,y,z Components being of type QuantityKind    |
+| Orientation   | orientation   | ArrayParameterType         | 9 Components being of type QuantityKind        |
+
+### Optional parameters:
+
+
+## Supported Shapes
+
+The supported shapes are Cone, Cube, Cylinder, Disc, EquilateralTriangle, HexagonalPrism, Rectangle, Sphere, Torus, TriangularPrism.
+Depending on the type of shape created some extra parameters to fully define the shape may be needed. 
+
+## BabylonJS
+
+BabylonJS is the 3D graphics engine used for displaying the 3D viewer. All the calls to BabylonJS are made using the _Microsoft.JSInterop.IJSRuntime_ interface. In order to handle the calls between C# and the JS script the **BabylonInterop** service is used located on **Services/Interoperability**. The JS script is called _babylonInterop.js_ located under the **wwwroot/Scripts** directory. 
+The name of the function on the _BabylonInterop.js_ script must coincide to the identifier used for the IJSRuntime. 
+For example:
+
+In order to call a JS method from C# something like this is used:
+
+`await this.JsRuntime.InvokeVoidAsync("TestMethod");`
+
+This means that in the _BabylonInterop.js_ script a method called _TestMethod_ must exist. 
+
+
