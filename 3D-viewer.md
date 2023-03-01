@@ -24,8 +24,21 @@ The purpose of the 3D viewer is to be able to visualize the Product Tree in a ge
 
 ## Supported Shapes
 
-The supported shapes are Cone, Cube, Cylinder, Disc, EquilateralTriangle, HexagonalPrism, Rectangle, Sphere, Torus, TriangularPrism.
+The supported shapes are defined below.
 Depending on the type of shape created some extra parameters to fully define the shape may be needed. 
+
+| Shape                | Extra parameters       | 
+| -------------------- | -------------          |
+| Cone                 | Diameter, Height       | 
+| Cube                 | Width, Height, Length  | 
+| Cylinder             | Diameter, Height       | 
+| Disc                 | Diameter               | 
+| EquilateralTriangle  | Diameter               | 
+| HexagonalPrism       | Diameter, Height       | 
+| Rectangle            | Width, Height          | 
+| Sphere               | Diameter               | 
+| Torus                | Diameter, Thickness    | 
+| TriangularPrism      | Diameter, Height       | 
 
 ## BabylonJS
 
