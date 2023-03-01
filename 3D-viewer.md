@@ -8,8 +8,8 @@ The purpose of the 3D viewer is to be able to visualize the Product Tree in a ge
 
 | Name          | ShortName     |  ParameterType | Possible Values |
 | ------------- | ------------- | -------------- | --------------- |
-| Shape         | kind          | EnumerationParameterType   | Box, Cylinder, Cone, Sphere, HexagonalPrism    |
-| Coordinate    | coord         | CompoundParameterType      | x,y,z Components being of type QuantityKind    |
+| Shape         | kind          | EnumerationParameterType   | box, cone, cylinder, sphere, torus, triprism, disc, hexagonalprism, rectangle, triangle    |
+| Coordinate    | coord         | CompoundParameterType      | 3 Components being of type QuantityKind        |
 | Orientation   | orientation   | ArrayParameterType         | 9 Components being of type QuantityKind        |
 
 ### Optional parameters:
@@ -25,7 +25,7 @@ The purpose of the 3D viewer is to be able to visualize the Product Tree in a ge
 ## Supported Shapes
 
 The supported shapes are defined below.
-Depending on the type of shape created some extra parameters to fully define the shape may be needed. 
+Depending on the type of shape created some extra parameters to fully define the shape may be needed. For example, to create a **Cone** the _ElementDefinition/ElementUsage_ must have 5 parameters: **Shape**, **Coordinate**, **Orientation**, Diameter, Height. 
 
 | Shape                | Extra parameters       | 
 | -------------------- | -------------          |
