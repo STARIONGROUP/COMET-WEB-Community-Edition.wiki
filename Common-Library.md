@@ -31,3 +31,5 @@ You can register your assembly, additional top menu entries and applications by 
                 options.AdditionalMenuEntries.AddRange(new List<Type>{typeof(ShowHideDeprecatedThings), typeof(AboutMenu)});
             });
 ```
+## Existing pages
+The Index and Logout page already exists and should not be implemented again
