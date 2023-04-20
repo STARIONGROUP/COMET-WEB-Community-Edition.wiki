@@ -1,8 +1,11 @@
 ## How to use it
 ### index.html
-Include a reference to the css, with the following line
+Include a reference to the css, with the following lines
 
-`<link href="_content/CDP4.WEB.Common/css/styles.css" rel="stylesheet" />`
+```
+<link href="_content/CDP4.WEB.Common/css/styles.css" rel="stylesheet" />
+<link href="_content/DevExpress.Blazor.Themes/bootstrap-external.bs5.min.css" rel="stylesheet" />
+```
 
 ### _Imports.razor
 To use common pages/components, add those using directive
