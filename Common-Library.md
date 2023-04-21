@@ -33,3 +33,12 @@ You can register your assembly, additional top menu entries and applications by 
 ```
 ## Existing pages
 The Index and Logout page already exists and should not be implemented again
+
+## Development
+If any changes have to be made during the development of the CometWebApp, reference the COMET.WEB.Common project instead of using the Nuget Package, by including following lines in the _COMETwebapp.csproj_ file
+
+```
+    <ItemGroup>
+      <ProjectReference Include="..\COMET.Web.Common\COMET.Web.Common.csproj" />
+    </ItemGroup>
+```
