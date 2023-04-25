@@ -32,7 +32,8 @@ You can register your assembly, additional top menu entries and applications by 
             });
 ```
 ## Existing pages
-The Index and Logout page already exists and should not be implemented again
+The Logout page already exists and should not be implemented again.
+For the Index page, you can use the IndexComponent if this component suits your needs.
 
 ## Development
 If any changes have to be made during the development of the CometWebApp, reference the COMET.WEB.Common project instead of using the Nuget Package, by including following lines in the _COMETwebapp.csproj_ file
