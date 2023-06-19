@@ -7,6 +7,8 @@ The CDP4-COMET-WEB SPA is automatically deployed to https://comet-web.cdp4.org/ 
   - a docker container is built and automaticaly pushed to https://hub.docker.com/r/rheagroup/comet-web-community-edition (tagged as `latest` and `web-x.y.z`)
   - a [webhook](https://github.com/adnanh/webhook) is installed on the target server that redeploys the container using the latest that from [docker-hub](https://hub.docker.com/r/rheagroup/comet-web-community-edition)
 
+A detailed description can be found [[here|auto-deploy]]
+
 # Manual Dockerization
 
 > The Docker command needs to be executed from the commandline in the **solution** folder. Please note that the docker file is a multi-stage docker file. In the first stage the application is built using the private DevExpress nuget feed. In order to access this nuget feed, it is required to EXPORT the API-KEY to an environment variable.
