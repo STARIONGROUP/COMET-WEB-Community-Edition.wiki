@@ -111,6 +111,39 @@ webhook -hooks /var/webhooks/hooks.json -hotreload
 
 Use your favorite browser to send a GET request to the hook URL. Since you are not sending in the required secret, the hook will not execute, but at least a repsonse is returned that should indicate that the [webhook](https://github.com/adnanh/webhook) is available.
 
+Next step is to install webhook as a service, we'll use `systemctl` to do so:
+
+```
+sudo touch /etc/systemd/system/webhook.service
+```
+
+Add the following contents to the `webhook.service` file
+
+```
+[Unit]
+Description=Webhooks
+
+[Service]
+ExecStart=/usr/bin/webhook -hooks /var/webhooks/hooks.json -hotreload
+
+[Install]
+WantedBy=multi-user.target
+```
+
+use the `systemctl` command to enable and start the new [webhook](https://github.com/adnanh/webhook) service
+
+```
+sudo systemctl enable webhook.service
+sudo systemctl start webhook.service
+```
+
+In case the unit file needs to be changed it needs to be reloaded and restarted using the following commands
+
+```
+sudo systemctl daemon-reload
+sudo systemctl restart webhook.service
+```
+
 ## Github Action
 
 The Github action that has been configured can be found [here](https://github.com/RHEAGROUP/COMET-WEB-Community-Edition/blob/master/.github/workflows/publish-docker-container.yml). It contains the folllowing parts:
@@ -185,7 +218,7 @@ Once the dockerization and push to Docker hub was sucessfull, we need to tell ou
       env:
         webhook_url: ${{ secrets.WEBHOOK_URL }}
         webhook_secret: ${{ secrets.WEBHOOK_SECRET }}
-`` 
+```
 
 # Useful Links
 
