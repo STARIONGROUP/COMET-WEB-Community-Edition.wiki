@@ -40,6 +40,22 @@ Depending on the type of shape created some extra parameters to fully define the
 | Torus                | Diameter, Thickness    | 
 | TriangularPrism      | Diameter, Height       | 
 
+## Center of Rotation
+The shapes are always rotated from the origin of it's local coordinate system. Meshes are created with their local space origin at the world space origin and with their local space x, y and z axes aligned with the x, y and z axes of the world space. Most, in not all, of the well known shapes have their local origin at the center of the mesh. 
+
+| Shape                | Local origin                | 
+| -------------------- | --------------------------- |
+| Cone                 | Center of symmetry axis     | 
+| Cube                 | Center of shape             | 
+| Cylinder             | Center of symmetry axis     | 
+| Disc                 | Center of shape             | 
+| EquilateralTriangle  | Center of shape             | 
+| HexagonalPrism       | Center of shape             | 
+| Rectangle            | Center of shape             | 
+| Sphere               | Center of shape             | 
+| Torus                | Center of shape             | 
+| TriangularPrism      | Center of longitudinal axis | 
+
 ## BabylonJS
 
 BabylonJS is the 3D graphics engine used for displaying the 3D viewer. All the calls to BabylonJS are made using the _Microsoft.JSInterop.IJSRuntime_ interface. In order to handle the calls between C# and the JS script the **BabylonInterop** service is used located on **Services/Interoperability**. The JS script is called _babylonInterop.js_ located under the **wwwroot/Scripts** directory. 
