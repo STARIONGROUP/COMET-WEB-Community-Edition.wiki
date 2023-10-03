@@ -20,17 +20,64 @@ To use common pages/components, add those using directive
 ```
 ### Program.cs
 
-To register all services and ViewModels requires to use the Common library, use the WebAssemblyHostBuilder extension method _AddCometWebCommon_.
+To register all services and ViewModels requires to use the Common library, use the IServiceCollection extension method _RegisterCommonLibrary_.
 You can register your assembly, additional top menu entries and applications by filling data inside this method.
+Some services have to be initialized after building the application, by using the IServerProvider extension method _InitializeServices_.
 
-```
- builder.AddCometWebCommon(options =>
+#### WASM
+```csharp 
+            var builder = WebAssemblyHostBuilder.CreateDefault(args);
+
+            builder.RootComponents.Add<App>("#app");
+            builder.RootComponents.Add<HeadOutlet>("head::after");
+
+            builder.Services.RegisterCommonLibrary(false, options =>
             {
                 options.Applications = Applications.ExistingApplications;
                 options.AdditionalAssemblies.Add(Assembly.GetAssembly(typeof(Program)));
                 options.AdditionalMenuEntries.AddRange(new List<Type>{typeof(ShowHideDeprecatedThings), typeof(AboutMenu)});
             });
+            
+            builder.Services.AddScoped(_ => new HttpClient()
+            {
+                BaseAddress = new Uri(builder.HostEnvironment.BaseAddress)
+            });
+
+            var host = builder.Build();
+            await host.Services.InitializeServices();
+            await host.RunAsync();
 ```
+
+#### Blazor Server
+```csharp 
+            var builder = WebApplication.CreateBuilder(args);
+
+            builder.Services.AddRazorPages();
+            builder.Services.AddServerSideBlazor();
+
+            builder.Services.RegisterCommonLibrary(globalOptions: options =>
+            {
+                options.Applications = Applications.ExistingApplications;
+                options.AdditionalAssemblies.Add(Assembly.GetAssembly(typeof(Program)));
+                options.CustomHeaderTitle = typeof(TopMenuTitle);
+            });
+
+            builder.Logging.SetMinimumLevel(Debugger.IsAttached ? LogLevel.Debug : LogLevel.Warning);
+
+            var app = builder.Build();
+
+            app.UseStaticFiles();
+            app.UseRouting();
+            app.MapBlazorHub();
+            app.MapFallbackToPage("/_Host");
+
+            await app.Services.InitializeServices();
+            await app.RunAsync();
+```
+
+
+
+
 ## Existing pages
 The Logout page already exists and should not be implemented again.
 For the Index page, you can use the IndexComponent if this component suits your needs.
