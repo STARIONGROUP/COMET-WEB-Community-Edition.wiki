@@ -1,5 +1,5 @@
 ## How to use it
-### index.html
+### index.html/_Host.cshtml
 Include a reference to the css, with the following lines
 
 ```
