@@ -13,6 +13,7 @@ To use common pages/components, add those using directive
 ```
 @using DevExpress.Blazor
 @using COMET.Web.Common.Components
+@using COMET.Web.Common.Components.Applications
 @using COMET.Web.Common.Components.ParameterTypeEditors
 @using COMET.Web.Common.Components.Selectors
 @using COMET.Web.Common.Components.ValueSetRenderers
