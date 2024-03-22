@@ -22,7 +22,7 @@ services:
     image: index.docker.io/rheagroup/comet-web-community-edition:latest
     container_name: comet-web
     ports:
-      - "8080:80"
+      - "8080:8080"
 ```
 start the container using the following command:
 

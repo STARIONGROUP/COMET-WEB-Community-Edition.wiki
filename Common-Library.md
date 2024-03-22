@@ -1,5 +1,6 @@
 ## How to use it
 ### index.html/_Host.cshtml
+### index.html
 Include a reference to the css, with the following lines
 
 ```
@@ -8,6 +9,7 @@ Include a reference to the css, with the following lines
 ```
 
 ### _Imports.razor
+
 To use common pages/components, add those using directive
 
 ```
@@ -19,6 +21,7 @@ To use common pages/components, add those using directive
 @using COMET.Web.Common.Components.ValueSetRenderers
 @using COMET.Web.Common.Pages
 ```
+
 ### Program.cs
 
 To register all services and ViewModels requires to use the Common library, use the IServiceCollection extension method _RegisterCommonLibrary_.
@@ -80,10 +83,12 @@ Some services have to be initialized after building the application, by using th
 
 
 ## Existing pages
+
 The Logout page already exists and should not be implemented again.
 For the Index page, you can use the IndexComponent if this component suits your needs.
 
 ## Development
+
 If any changes have to be made during the development of the CometWebApp, reference the COMET.WEB.Common project instead of using the Nuget Package, by including following lines in the _COMETwebapp.csproj_ file
 
 ```

@@ -3,6 +3,7 @@ Inside Visual Studio, it is recommended to enable the Script Debugging feature a
 For integration tests, you should have the application running locally, listening on port 5136. 
 
 ## RZ10012 warning and MSBuild 17.6
+
 A strange behavior appears since MSBuild version 17.6. It can happen that, even by declaring @using statement, a warning RZ10012 appears. 
 
 If a Razor component is created and that some other component inherits from it, the base component should explicitly inherits the same class in the CS partial class.
