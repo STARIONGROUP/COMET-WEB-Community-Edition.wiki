@@ -1,1 +1,1 @@
-The Comet Web Application uses the [Comet-SDK](https://github.com/RHEAGROUP/COMET-SDK-Community-Edition/wiki) 
+The Comet Web Application uses the [Comet-SDK](https://github.com/STARIONGROUP/COMET-SDK-Community-Edition/wiki) 

@@ -1,6 +1,6 @@
 # Automatic Deployment
 
-The CDP4-COMET WEB Application is automatically deployed to https://comet-web.cdp4.org/ using a [Github action](https://github.com/RHEAGROUP/COMET-WEB-Community-Edition/actions/workflows/publish-docker-container.yml). The following steps are part of this automation:
+The CDP4-COMET WEB Application is automatically deployed to https://comet-web.cdp4.org/ using a [Github action](https://github.com/STARIONGROUP/COMET-WEB-Community-Edition/actions/workflows/publish-docker-container.yml). The following steps are part of this automation:
   - upon pushing a Tag to remote that follows the following pattern `web-x.y.z` the action is triggered
   - a docker container is built and automaticaly pushed to https://hub.docker.com/r/rheagroup/comet-web-community-edition (tagged as `latest` and `web-x.y.z`)
   - a [webhook](https://github.com/adnanh/webhook) is installed on the target server that redeploys the container using the latest that from [docker-hub](https://hub.docker.com/r/rheagroup/comet-web-community-edition)
@@ -146,7 +146,7 @@ sudo systemctl restart webhook.service
 
 ## Github Action
 
-The Github action that has been configured can be found [here](https://github.com/RHEAGROUP/COMET-WEB-Community-Edition/blob/master/.github/workflows/publish-docker-container.yml). It contains the folllowing parts:
+The Github action that has been configured can be found [here](https://github.com/STARIONGROUP/COMET-WEB-Community-Edition/blob/master/.github/workflows/publish-docker-container.yml). It contains the folllowing parts:
 
 The action is only invoked when a Tag is pushed that starts with `web-`. The convention is to use SEMVER for versioning, a valid Tag would be: `web-1.0.2`. The action runs on Ubuntu.
 
@@ -196,7 +196,7 @@ A login to Docker Hub is required, otherwise we would not be able to login to Do
         password: ${{ secrets.DOCKERHUB_PASSWORD }}
 ```
 
-The docker container needs to be built. The `context` is the solution folder (the root folder of the repository), but in our case the Dockerfile is located in the `COMETwebapp` subfolder, hence the path to the Dockerfile is specified. Since we rely on DevExpress, we also need to pass the DEVEXPRESS_NUGET_KEY secret to the docker process. See also the [Dockerfile](https://github.com/RHEAGROUP/COMET-WEB-Community-Edition/blob/master/COMETwebapp/Dockerfile) itself for more information.
+The docker container needs to be built. The `context` is the solution folder (the root folder of the repository), but in our case the Dockerfile is located in the `COMETwebapp` subfolder, hence the path to the Dockerfile is specified. Since we rely on DevExpress, we also need to pass the DEVEXPRESS_NUGET_KEY secret to the docker process. See also the [Dockerfile](https://github.com/STARIONGROUP/COMET-WEB-Community-Edition/blob/master/COMETwebapp/Dockerfile) itself for more information.
 
 ```
     - name: Build and push
