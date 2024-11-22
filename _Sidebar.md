@@ -1,4 +1,5 @@
 1. [[Purpose|Home]]
+1. [[Configuration]]
 1. [[Structure and Architecture]]
      1. [[Disposables]]
      1. [[SingleIterationApplicationTemplate]]
