@@ -92,3 +92,15 @@ To enable the support of new authentication schemes, the configuration of the de
 
 In case of an external authorization provider, like Keycloak (requires to have a WebServices-EE), we may specify the requires Client Secret to allow OpenId communication. This could be perfomed by specifying that secret via the `ServerConfiguration:ExternalAuthorizationClientSecret` value.
 
+Here is an example of the configuration that specify that the Web Application should target a specific CDP4-COMET WebServices, supporting multiple steps authentication and where the OpenId authentication provider requires a client secret. This configuration can be specify either inside the `appsettings.json` file or via the docker-compose environment variable in case of a Blazor-Server based application.
+
+```
+{
+  "ServerConfiguration": {
+    "ServerAddress: "http://localhost:5000",
+    "AllowMultipleStepsAuthentication": true,
+    "ExternalAuthorizationClientSecret": "your-client-secret"
+  }
+}
+
+```
