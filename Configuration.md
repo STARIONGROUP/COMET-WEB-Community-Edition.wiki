@@ -7,6 +7,7 @@ The CDP4-COMET Web application is configured using a json file called `appsettin
 The COMET-Webservices are configured using multiple configuration sections:
   - Web Application configuration
   - Server configuration
+  - Health probes
   - Logging
 
 ### Web Application configuration
@@ -39,6 +40,34 @@ The COMET-Webservices are configured using multiple configuration sections:
    }
  }
 ```
+
+### Health probes
+
+The CDP4-COMET Web application exposes three HTTP probe endpoints, intended for use by container orchestrators (Docker, Kubernetes) to determine the application's lifecycle state:
+
+  - `GET /healthz` — **Liveness**: returns `200 Healthy` as long as the process is alive. Performs no checks.
+  - `GET /health/startup` — **Startup**: returns `200 Healthy` once the application has finished bootstrapping (after the string-table and configuration services have been initialized). Returns `503 Service Unavailable` while startup is still in progress.
+  - `GET /ready` — **Readiness**: identical to `/health/startup` — the application is considered ready as soon as bootstrap completes.
+
+The optional `Health` configuration section restricts which `Host` headers may reach the three endpoints:
+
+  - `AllowedHosts`: array of hostnames that are allowed to reach the probes. When the array is empty (or the section is omitted), no host restriction is applied and the probes accept any `Host` header. This is the default and is the recommended setting for in-cluster orchestrator probing.
+
+```
+"Health": {
+  "AllowedHosts": []
+}
+```
+
+To restrict the probes to a specific hostname (for example when they are exposed through a reverse proxy):
+
+```
+"Health": {
+  "AllowedHosts": [ "health.internal" ]
+}
+```
+
+Requests with a `Host` header that does not match an entry in `AllowedHosts` receive a `404 Not Found`.
 
 ### Serilog
 
