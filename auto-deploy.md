@@ -2,8 +2,8 @@
 
 The CDP4-COMET WEB Application is automatically deployed to https://comet-web.cdp4.org/ using a [Github action](https://github.com/STARIONGROUP/COMET-WEB-Community-Edition/actions/workflows/publish-docker-container.yml). The following steps are part of this automation:
   - upon pushing a Tag to remote that follows the following pattern `web-x.y.z` the action is triggered
-  - a docker container is built and automaticaly pushed to https://hub.docker.com/r/rheagroup/comet-web-community-edition (tagged as `latest` and `web-x.y.z`)
-  - a [webhook](https://github.com/adnanh/webhook) is installed on the target server that redeploys the container using the latest that from [docker-hub](https://hub.docker.com/r/rheagroup/comet-web-community-edition)
+  - a docker container is built and automaticaly pushed to https://hub.docker.com/r/stariongroup/comet-web-community-edition (tagged as `latest` and `web-x.y.z`)
+  - a [webhook](https://github.com/adnanh/webhook) is installed on the target server that redeploys the container using the latest that from [docker-hub](https://hub.docker.com/r/stariongroup/comet-web-community-edition)
 
 # Setup
 
@@ -19,7 +19,7 @@ The content of the docker-compose file is as follows:
 version: '3.8'
 services:
   comet-web:
-    image: index.docker.io/rheagroup/comet-web-community-edition:latest
+    image: index.docker.io/stariongroup/comet-web-community-edition:latest
     container_name: comet-web
     ports:
       - "8080:8080"
@@ -97,7 +97,7 @@ The contents of the file are as follows:
 ```
 #!/bin/bash
 docker-compose -f /PATH-TO-DOCKER-COMPOSE/comet-web-compose.yml down --rmi all
-docker pull rheagroup/comet-web-community-edition:latest
+docker pull stariongroup/comet-web-community-edition:latest
 docker-compose -f /PATH-TO-DOCKER-COMPOSE/comet-web-compose.yml up --detach
 ```
 
@@ -146,7 +146,7 @@ sudo systemctl restart webhook.service
 
 ## Github Action
 
-The Github action that has been configured can be found [here](https://github.com/STARIONGROUP/COMET-WEB-Community-Edition/blob/master/.github/workflows/publish-docker-container.yml). It contains the folllowing parts:
+The Github action that has been configured can be found [here](https://github.com/STARIONGROUP/COMET-WEB-Community-Edition/blob/development/.github/workflows/publish-docker-container.yml). It contains the following parts (the snippets below are abridged; the workflow file is authoritative and pins each action to a commit SHA):
 
 The action is only invoked when a Tag is pushed that starts with `web-`. The convention is to use SEMVER for versioning, a valid Tag would be: `web-1.0.2`. The action runs on Ubuntu.
 
@@ -182,7 +182,7 @@ The meta github action is used to process any metadata from github including the
       id: meta
       uses: docker/metadata-action@v4
       with:
-        images: rheagroup/comet-web-community-edition
+        images: stariongroup/comet-web-community-edition
 ```
 
 A login to Docker Hub is required, otherwise we would not be able to login to Docker Hub. Please note that 2 repository secrets are used that need to be added using the GitHub web-ui. As can be noted, an extra condition is added here to make sure this only runs when a Tag is created.
@@ -196,7 +196,7 @@ A login to Docker Hub is required, otherwise we would not be able to login to Do
         password: ${{ secrets.DOCKERHUB_PASSWORD }}
 ```
 
-The docker container needs to be built. The `context` is the solution folder (the root folder of the repository), but in our case the Dockerfile is located in the `COMETwebapp` subfolder, hence the path to the Dockerfile is specified. Since we rely on DevExpress, we also need to pass the DEVEXPRESS_NUGET_KEY secret to the docker process. See also the [Dockerfile](https://github.com/STARIONGROUP/COMET-WEB-Community-Edition/blob/master/COMETwebapp/Dockerfile) itself for more information.
+The docker container needs to be built. The `context` is the solution folder (the root folder of the repository), but in our case the Dockerfile is located in the `COMETwebapp` subfolder, hence the path to the Dockerfile is specified. Since we rely on the private DevExpress and STARIONGROUP GitHub Packages feeds, we also need to pass the DEVEXPRESS_NUGET_KEY and PACKAGE_TOKEN secrets to the build. See also the [Dockerfile](https://github.com/STARIONGROUP/COMET-WEB-Community-Edition/blob/development/COMETwebapp/Dockerfile) itself for more information.
 
 ```
     - name: Build and push
@@ -208,6 +208,7 @@ The docker container needs to be built. The `context` is the solution folder (th
           tags: ${{ steps.meta.outputs.tags }}
           secrets: |
             "DEVEXPRESS_NUGET_KEY=${{ secrets.DEVEXPRESS_NUGET_KEY }}"
+            "PACKAGE_TOKEN=${{ secrets.PACKAGE_TOKEN }}"
 ```
 
 Once the dockerization and push to Docker hub was sucessfull, we need to tell our deployment target to pull and deplopy the new version. Please not that the WEBHOOK_URL and WEBHOOK_SECRET secrets are used and need to be added to the Git repository.
